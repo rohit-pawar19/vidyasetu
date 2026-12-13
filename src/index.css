@@ -1,0 +1,496 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+  margin: 0;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.HomeContainer{
+    width: 100%;
+    flex: 1;
+
+}
+
+.banner {
+  min-height: clamp(230px, 42vw, 400px);
+  display: flex;
+  align-items: flex-end;
+  background-image: url('../public/banner11.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 24px clamp(16px, 4.5vw, 84px);
+}
+
+.book-section {
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 0 24px;
+  color: #352b24;
+}
+
+.book-section h2 {
+  margin-bottom: 8px;
+  color: #9b4f1e;
+}
+
+.about-section {
+  max-width: 1052px;
+  margin: 70px auto 64px;
+  padding: 36px clamp(22px, 5vw, 60px);
+  border-radius: 10px;
+  background: #fbf0e5;
+  color: #352b24;
+}
+
+.about-label {
+  color: #a35d2c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.about-section h2 {
+  max-width: 620px;
+  margin: 12px 0;
+  color: #49372a;
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+.about-section p {
+  max-width: 680px;
+  color: #71665d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #a65325;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-link span {
+  margin-left: 8px;
+}
+
+.book-intro {
+  margin-bottom: 24px;
+  color: #71665d;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  overflow: hidden;
+  border: 1px solid #f0dfce;
+  border-radius: 8px;
+  background: #fffdf9;
+  box-shadow: 0 3px 12px #5b361418;
+}
+
+.book-cover {
+  display: block;
+  width: 100%;
+  height: 220px;
+  padding: 14px;
+  object-fit: contain;
+  background: #f8f1e8;
+}
+
+.book-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #87776a;
+  text-align: center;
+}
+
+.book-details {
+  padding: 14px;
+}
+
+.book-details h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.book-details p {
+  margin: 0 0 8px;
+  color: #71665d;
+  font-size: 14px;
+}
+
+.book-details small {
+  color: #a35d2c;
+}
+
+@media (max-width: 600px) {
+  .book-section { margin-top: 28px; }
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .book-cover { height: 170px; }
+  .book-details { padding: 10px; }
+  .book-details h3 { font-size: 14px; }
+}
+.add{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.add button{
+    width: calc(100% - 24px);
+    border-radius:  30px;
+    min-height: 36px;
+    height: auto;
+    padding: 7px 10px;
+    font-size: 12px;
+    margin: 12px;
+    background-color: orange;
+    font-weight: bolder;
+    cursor: pointer;
+}    
+.add button:hover{
+    background-color: darkred;
+    color: white;
+}
+.footer-container{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  padding: 24px clamp(18px, 5vw, 70px);
+  background-color: #f0dfce;
+  color: #493c32;
+}
+.footer-container p{
+  width: 100%;
+  margin: 0;
+  color: #71665d;
+  font-size: 12px;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-brand strong {
+  color: #9b4f1e;
+  font-size: 20px;
+}
+
+.footer-brand span {
+  color: #71665d;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+.footer-links a {
+  color: #493c32;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #a65325;
+}
+
+.auth-page {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 20px;
+  background: #fffaf4;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px;
+  border: 1px solid #f0dfce;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px #5b361414;
+}
+
+.auth-label {
+  color: #a35d2c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.auth-form h1 {
+  margin: 12px 0 8px;
+  color: #352b24;
+  font-size: 28px;
+}
+
+.auth-description {
+  margin: 0 0 24px;
+  color: #71665d;
+  font-size: 14px;
+}
+
+.auth-form label {
+  display: block;
+  margin: 16px 0 7px;
+  color: #493c32;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e4d8cb;
+  border-radius: 5px;
+  outline: none;
+  font: inherit;
+}
+
+.auth-form input:focus {
+  border-color: #c7773b;
+  box-shadow: 0 0 0 3px #c7773b20;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: 0;
+  border-radius: 5px;
+  background: #d77a38;
+  color: white;
+  font-weight: 700;
+}
+
+.auth-submit:hover {
+  background: #b9612b;
+}
+
+.auth-switch, .auth-message {
+  margin: 18px 0 0;
+  color: #71665d;
+  font-size: 13px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: #a65325;
+  font-weight: 700;
+}
+
+.auth-message {
+  color: #477744;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] #root,
+[data-theme="dark"] .app-layout {
+  background: #1e1b19;
+  color: #f2e9df;
+}
+
+[data-theme="dark"] .book-section,
+[data-theme="dark"] .book-details h3 {
+  color: #f2e9df;
+}
+
+[data-theme="dark"] .about-section {
+  background: #302a25;
+  color: #f2e9df;
+}
+
+[data-theme="dark"] .about-section h2 {
+  color: #f2e9df;
+}
+
+[data-theme="dark"] .about-section p {
+  color: #c1b4a8;
+}
+
+[data-theme="dark"] .book-card {
+  border-color: #4b4037;
+  background: #2b2724;
+  box-shadow: 0 3px 12px #0005;
+}
+
+[data-theme="dark"] .book-cover,
+[data-theme="dark"] .book-cover-placeholder {
+  background: #38312c;
+  color: #d7c7b7;
+}
+
+[data-theme="dark"] .book-details p,
+[data-theme="dark"] .book-intro {
+  color: #c1b4a8;
+}
+
+[data-theme="dark"] .auth-page {
+  background: #1e1b19;
+}
+
+[data-theme="dark"] .auth-form {
+  border-color: #4b4037;
+  background: #2b2724;
+}
+
+[data-theme="dark"] .auth-form h1,
+[data-theme="dark"] .auth-form label {
+  color: #f2e9df;
+}
+
+[data-theme="dark"] .auth-description,
+[data-theme="dark"] .auth-switch {
+  color: #c1b4a8;
+}
+
+[data-theme="dark"] .auth-form input {
+  border-color: #5c5047;
+  background: #211e1b;
+  color: #f2e9df;
+}
+
+[data-theme="dark"] .footer-container {
+  background: #292522;
+  color: #f2e9df;
+}
+
+[data-theme="dark"] .footer-brand span,
+[data-theme="dark"] .footer-container p {
+  color: #c1b4a8;
+}
+
+[data-theme="dark"] .footer-links a {
+  color: #f2e9df;
+}
+
+@media (max-width: 480px) {
+  .auth-page { padding: 28px 16px; }
+  .auth-form { padding: 26px 21px; }
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-brand {
+    align-items: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+
+  .book-section {
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  .book-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .banner {
+    min-height: clamp(260px, 72vw, 370px);
+    background-size: auto 100%;
+    background-position: left center;
+  }
+
+  .explore-button {
+    width: clamp(120px, 38vw, 155px);
+    min-height: 40px;
+    margin-left: clamp(20px, 8vw, 40px);
+    font-size: 14px;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .book-cover {
+    height: 170px;
+  }
+
+  .book-details {
+    padding: 10px;
+  }
+
+  .book-details h3 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .book-details small {
+    font-size: 11px;
+  }
+
+  .auth-form {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 380px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-cover {
+    height: 210px;
+  }
+
+  .banner {
+    min-height: 260px;
+    background-size: auto 100%;
+    background-position: left center;
+  }
+
+  .book-section {
+    padding: 0 14px;
+  }
+}
+
