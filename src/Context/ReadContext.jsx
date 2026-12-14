@@ -21,12 +21,13 @@ export function ReadProvider({ children }) {
     return () => window.removeEventListener('storage', refresh)
   }, [])
 
-  async function signIn(email, password, book) {
-    if (!await login(email, password)) return false
+  function signIn(email, password, book) {
+    const error = login(email, password)
+    if (error) return error
     if (book) saveBook(email, book)
     setSession(loadSession())
     navigate(book ? '/reading' : '/', { replace: true })
-    return true
+    return null
   }
 
   function signOut() {

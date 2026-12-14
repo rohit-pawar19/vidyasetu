@@ -1,32 +1,29 @@
 const accountKey = email => 'vidyasetu:account:' + email
 const sessionKey = 'vidyasetu:session'
 
-async function passwordHash(password, salt) {
-  const encoder = new TextEncoder()
-  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits'])
-  const bits = await crypto.subtle.deriveBits({
-    name: 'PBKDF2', hash: 'SHA-256', salt: encoder.encode(salt), iterations: 600000,
-  }, key, 256)
-  return btoa(String.fromCharCode(...new Uint8Array(bits)))
+function getAccount(email) {
+  return JSON.parse(localStorage.getItem(accountKey(email)))
 }
 
-export async function register(email, password, name) {
-  const salt = crypto.randomUUID()
-  const hash = await passwordHash(password, salt)
-  if (localStorage.getItem(accountKey(email))) return false
-  localStorage.setItem(accountKey(email), JSON.stringify({ name, salt, hash }))
+// Demo only. Use dummy passwords because browser storage is readable.
+export function register(email, password, name) {
+  const account = getAccount(email)
+  // Older accounts can register again without changing their book storage.
+  if (account && !account.hash) return false
+  if (localStorage.getItem(sessionKey) === email) logout()
+  localStorage.setItem(accountKey(email), JSON.stringify({ name, email, password }))
   return true
 }
 
-export function hasAccount(email) {
-  return localStorage.getItem(accountKey(email)) !== null
-}
+export function login(email, password) {
+  const account = getAccount(email)
+  if (account?.hash) {
+    return 'Please register again with the same email to keep your reading list.'
+  }
+  if (!account || account.password !== password) return 'Invalid email or password'
 
-export async function login(email, password) {
-  const account = JSON.parse(localStorage.getItem(accountKey(email)))
-  if (!account || await passwordHash(password, account.salt) !== account.hash) return false
   localStorage.setItem(sessionKey, email)
-  return true
+  return null
 }
 
 export function logout() {
@@ -35,7 +32,7 @@ export function logout() {
 
 export function currentUser() {
   const email = localStorage.getItem(sessionKey)
-  return email && localStorage.getItem(accountKey(email)) ? email : null
+  return email && getAccount(email)?.email === email ? email : null
 }
 
 export function readings(email) {

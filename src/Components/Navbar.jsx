@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react'
+import { useContext, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ReadContext } from '../Context/ReadContext'
 import { ThemeContext } from '../Context/ThemeContext'

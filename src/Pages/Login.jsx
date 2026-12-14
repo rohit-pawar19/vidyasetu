@@ -1,5 +1,4 @@
 import { useContext, useState } from 'react'
-import { hasAccount } from '../localAccount'
 import { ReadContext } from '../Context/ReadContext'
 import { Link, useLocation } from 'react-router-dom'
 
@@ -9,18 +8,15 @@ function Login() {
   const { state } = useLocation()
   const { signIn } = useContext(ReadContext)
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const email = data.get('email').trim().toLowerCase()
     try {
-      if (!hasAccount(email)) {
-        setMessage('No account found for this email in this browser on this site.')
-      } else if (!await signIn(email, data.get('password'), state?.book)) {
-        setMessage('Incorrect password. Check capitalization and any extra spaces.')
-      }
+      const error = signIn(email, data.get('password'), state?.book)
+      if (error) setMessage(error)
     } catch {
-      setMessage('Please use HTTPS or localhost and enable browser storage.')
+      setMessage('Unable to log in. Check your browser storage settings.')
     }
   }
 
